@@ -1,0 +1,29 @@
+{
+  "name": "Ep 76 · Change a rule in the middle of a sale. No restart",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "examples/76-change-a-rule-live/README.md",
+        "examples/76-change-a-rule-live/config-repo/order-service.properties"
+      ]
+    }
+  },
+  "portsAttributes": {
+    "8083": {
+      "label": "order-service",
+      "onAutoForward": "silent"
+    },
+    "8888": {
+      "label": "config-server",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "cd examples/76-change-a-rule-live && ./mvnw -q -B -DskipTests package",
+  "postAttachCommand": "cd examples/76-change-a-rule-live && ./demo.sh"
+}

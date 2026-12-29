@@ -1,0 +1,17 @@
+{
+  "name": "Ep 61 · Tomorrow we sell in the UK. Who touches the checkout?",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "examples/61-tax-strategy/Main.java"
+      ]
+    }
+  },
+  "postAttachCommand": "cd examples/61-tax-strategy && java Main.java"
+}

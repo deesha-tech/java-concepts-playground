@@ -1,0 +1,17 @@
+{
+  "name": "Ep 73 · Price, then stock, five times over. Ask both at once",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "examples/73-ask-both-at-once/Main.java"
+      ]
+    }
+  },
+  "postAttachCommand": "cd examples/73-ask-both-at-once && java Main.java"
+}

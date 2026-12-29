@@ -1,0 +1,17 @@
+{
+  "name": "Ep 15 · The @Transactional is there. The rollback isn't",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "examples/15-transactional-proxy/Main.java"
+      ]
+    }
+  },
+  "postAttachCommand": "cd examples/15-transactional-proxy && java Main.java"
+}

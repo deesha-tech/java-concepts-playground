@@ -1,87 +1,531 @@
 {
-  "series": "Production Java: Concepts, Questions & Patterns",
-  "categories": [
-    "Core Java & values",
-    "Collections & streams",
-    "Dates & time",
-    "Concurrency"
-  ],
-  "episodes": [
+ "series": "Production Java: Concepts, Questions & Patterns",
+ "categories": [
+  "Core Java & values",
+  "Collections & streams",
+  "Dates & time",
+  "Concurrency",
+  "Data & transactions",
+  "Spring"
+ ],
+ "episodes": [
+  {
+   "n": 1,
+   "slug": "01-money-not-a-double",
+   "title": "The bill is off by one paisa",
+   "category": "Core Java & values",
+   "live": true,
+   "pattern": "Money as a value object",
+   "type": "Java Interview",
+   "summary": "The cart says ₹579.05, the payment gateway charges ₹579.04. 0.05 has no exact binary form, so a total held in a double is really 579.0499…, and converting it to paise cuts it down. Make money its own type: a record over BigDecimal and Currency that refuses invalid states and hands the gateway exact minor units.",
+   "concepts": [
+    "double vs BigDecimal",
+    "Records",
+    "Currency",
+    "setScale and RoundingMode",
+    "Value objects",
+    "Minor units"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F01-money-not-a-double%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/01-money-not-a-double",
+   "challenges": [
     {
-      "n": 1,
-      "slug": "01-money-not-a-double",
-      "title": "The bill is off by one paisa",
-      "category": "Core Java & values",
-      "live": true,
-      "pattern": "Money as a value object",
-      "type": "Java Interview",
-      "summary": "The cart says ₹579.05, the payment gateway charges ₹579.04. 0.05 has no exact binary form, so a total held in a double is really 579.0499…, and converting it to paise cuts it down. Make money its own type: a record over BigDecimal and Currency that refuses invalid states and hands the gateway exact minor units.",
-      "concepts": ["double vs BigDecimal", "Records", "Currency", "setScale and RoundingMode", "Value objects", "Minor units"],
-      "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F01-money-not-a-double%2Fdevcontainer.json",
-      "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/01-money-not-a-double",
-      "challenges": [
-        { "level": "Warm-up", "text": "Add a third item to the cart at ₹0.10 and run both versions. How far apart are the two totals now, and why does the double version drift?" },
-        { "level": "Core", "text": "Add a percentage discount to Money, e.g. discount(new BigDecimal(\"12.5\")), rounding half-up to paise. Add a check in main that 12.5% off ₹579.05 is ₹506.67." },
-        { "level": "Stretch", "text": "Split a bill of ₹100.00 three ways so the parts add up exactly to the total (₹33.34, ₹33.33, ₹33.33). Write allocate(int parts) on Money and show the sum always matches." }
-      ],
-      "interviewQuestion": "Why should you never store money in a double, and what would you use instead?"
+     "level": "Warm-up",
+     "text": "Add a third item to the cart at ₹0.10 and run both versions. How far apart are the two totals now, and why does the double version drift?"
     },
     {
-      "n": 2,
-      "slug": "02-filter-facet-counts",
-      "title": "Pick Black, and Blue disappears",
-      "category": "Collections & streams",
-      "live": true,
-      "pattern": "Count each facet without its own filter",
-      "type": "Java Interview",
-      "summary": "A shopper ticks Black in the colour filter and every other colour vanishes, because the counts are taken after every filter, including colour's own. Treat each filter as a Predicate, chain them with and(), skip the facet being counted, and count in one pass with groupingBy and counting.",
-      "concepts": ["Predicate and and()", "Stream", "Collectors.groupingBy", "Collectors.counting", "Comparator chaining", "Records"],
-      "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F02-filter-facet-counts%2Fdevcontainer.json",
-      "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/02-filter-facet-counts",
-      "challenges": [
-        { "level": "Warm-up", "text": "Tick a second colour as well as Black. Do the brand counts change the way a shopper would expect? Explain what you see." },
-        { "level": "Core", "text": "Give Product a price and add a price-band facet (under ₹500, ₹500 to ₹999, ₹1,000 and above). Count it with the same rule: every filter except its own." },
-        { "level": "Stretch", "text": "Compute the counts for every facet in a single pass over the products instead of one stream per facet. Compare the result with the original for a few selections." }
-      ],
-      "interviewQuestion": "How would you compute facet counts for a product listing so that selecting one value does not hide the others?"
+     "level": "Core",
+     "text": "Add a percentage discount to Money, e.g. discount(new BigDecimal(\"12.5\")), rounding half-up to paise. Add a check in main that 12.5% off ₹579.05 is ₹506.67."
     },
     {
-      "n": 6,
-      "slug": "06-sale-midnight",
-      "title": "The sale ended at the wrong midnight",
-      "category": "Dates & time",
-      "live": true,
-      "pattern": "Instants, zones and an injected Clock",
-      "type": "Java Interview",
-      "summary": "The Diwali sale in the India store should end at midnight, but the server runs in UTC, so a LocalDateTime midnight lands at 5:30 am in India. Compute the sale window once as Instants from the store's ZoneId, and read time from an injected Clock so it can be tested with Clock.fixed.",
-      "concepts": ["LocalDateTime vs Instant", "ZoneId and ZonedDateTime", "atStartOfDay(zone)", "Injected Clock", "Clock.fixed in tests"],
-      "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F06-sale-midnight%2Fdevcontainer.json",
-      "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/06-sale-midnight",
-      "challenges": [
-        { "level": "Warm-up", "text": "Change the store's zone to America/New_York and run it again. At which of the five moments do the two versions now disagree?" },
-        { "level": "Core", "text": "The sale runs in two stores at once, India and the UK, each ending at its own local midnight. Return both end Instants and check each with a fixed Clock." },
-        { "level": "Stretch", "text": "Pick a UK store and a date when the clocks change. Show that adding 24 hours and taking the next day's start of day give different answers, and say which one the sale should use." }
-      ],
-      "interviewQuestion": "What is the difference between LocalDateTime and Instant, and why inject a Clock instead of calling now()?"
-    },
-    {
-      "n": 26,
-      "slug": "virtual-threads-race",
-      "title": "10,000 shoppers, 200 threads",
-      "category": "Concurrency",
-      "live": true,
-      "pattern": "Virtual threads for waiting work",
-      "type": "Java Interview",
-      "summary": "10,000 shoppers open a product page at once, and each page waits about 100 ms on the price and stock services. A pool of 200 platform threads serves them in batches; one virtual thread per request serves them together. Then the CPU-heavy version shows where virtual threads do not help. Needs Java 21.",
-      "concepts": ["Platform threads", "newFixedThreadPool", "Virtual threads", "newVirtualThreadPerTaskExecutor", "Blocking I/O", "CPU-bound vs waiting work"],
-      "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2Fvirtual-threads-race%2Fdevcontainer.json",
-      "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/virtual-threads-race",
-      "challenges": [
-        { "level": "Warm-up", "text": "Change the pool from 200 to 2,000 platform threads and run it again. How close does it get to the virtual threads, and what does each extra platform thread cost?" },
-        { "level": "Core", "text": "Split each page's 100 ms wait into two calls, price then stock, of 50 ms each. Then run the two calls at the same time inside each request and measure the difference." },
-        { "level": "Stretch", "text": "Limit the virtual-thread version to 500 calls in flight to the stock service with a Semaphore, as a real downstream would require, and compare the timings." }
-      ],
-      "interviewQuestion": "When do virtual threads make a Java service faster, and when do they not?"
+     "level": "Stretch",
+     "text": "Split a bill of ₹100.00 three ways so the parts add up exactly to the total (₹33.34, ₹33.33, ₹33.33). Write allocate(int parts) on Money and show the sum always matches."
     }
-  ]
+   ],
+   "interviewQuestion": "Why should you never store money in a double, and what would you use instead?"
+  },
+  {
+   "n": 2,
+   "slug": "02-filter-facet-counts",
+   "title": "Pick Black, and Blue disappears",
+   "category": "Collections & streams",
+   "live": true,
+   "pattern": "Count each facet without its own filter",
+   "type": "Java Interview",
+   "summary": "A shopper ticks Black in the colour filter and every other colour vanishes, because the counts are taken after every filter, including colour's own. Treat each filter as a Predicate, chain them with and(), skip the facet being counted, and count in one pass with groupingBy and counting.",
+   "concepts": [
+    "Predicate and and()",
+    "Stream",
+    "Collectors.groupingBy",
+    "Collectors.counting",
+    "Comparator chaining",
+    "Records"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F02-filter-facet-counts%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/02-filter-facet-counts",
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Tick a second colour as well as Black. Do the brand counts change the way a shopper would expect? Explain what you see."
+    },
+    {
+     "level": "Core",
+     "text": "Give Product a price and add a price-band facet (under ₹500, ₹500 to ₹999, ₹1,000 and above). Count it with the same rule: every filter except its own."
+    },
+    {
+     "level": "Stretch",
+     "text": "Compute the counts for every facet in a single pass over the products instead of one stream per facet. Compare the result with the original for a few selections."
+    }
+   ],
+   "interviewQuestion": "How would you compute facet counts for a product listing so that selecting one value does not hide the others?"
+  },
+  {
+   "n": 6,
+   "slug": "06-sale-midnight",
+   "title": "The sale ended at the wrong midnight",
+   "category": "Dates & time",
+   "live": true,
+   "pattern": "Instants, zones and an injected Clock",
+   "type": "Java Interview",
+   "summary": "The Diwali sale in the India store should end at midnight, but the server runs in UTC, so a LocalDateTime midnight lands at 5:30 am in India. Compute the sale window once as Instants from the store's ZoneId, and read time from an injected Clock so it can be tested with Clock.fixed.",
+   "concepts": [
+    "LocalDateTime vs Instant",
+    "ZoneId and ZonedDateTime",
+    "atStartOfDay(zone)",
+    "Injected Clock",
+    "Clock.fixed in tests"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F06-sale-midnight%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/06-sale-midnight",
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Change the store's zone to America/New_York and run it again. At which of the five moments do the two versions now disagree?"
+    },
+    {
+     "level": "Core",
+     "text": "The sale runs in two stores at once, India and the UK, each ending at its own local midnight. Return both end Instants and check each with a fixed Clock."
+    },
+    {
+     "level": "Stretch",
+     "text": "Pick a UK store and a date when the clocks change. Show that adding 24 hours and taking the next day's start of day give different answers, and say which one the sale should use."
+    }
+   ],
+   "interviewQuestion": "What is the difference between LocalDateTime and Instant, and why inject a Clock instead of calling now()?"
+  },
+  {
+   "n": 13,
+   "slug": "13-last-bat-race",
+   "title": "One bat left. Two orders.",
+   "category": "Data & transactions",
+   "live": true,
+   "pattern": "Lock the row, or check the version",
+   "type": "Java Interview",
+   "summary": "One cricket bat is left and two shoppers click Buy together. Inside a transaction, READ COMMITTED still lets both read 1 before either writes: two orders, stock -1. SELECT ... FOR UPDATE makes the second shopper wait and see 0; a version column makes the late update change no rows. A rollback gives the bat back.",
+   "concepts": [
+    "Transactions",
+    "READ COMMITTED",
+    "SELECT ... FOR UPDATE",
+    "Optimistic locking (version column)",
+    "Rollback",
+    "CountDownLatch race tests"
+   ],
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Change the shoppers in race(...) from 8 to 50. Do the row lock and the version column still sell exactly one bat?"
+    },
+    {
+     "level": "Core",
+     "text": "Give the warehouse 3 bats and 10 shoppers. Add a check that exactly 3 orders are placed and the stock ends at 0 for both fixes."
+    },
+    {
+     "level": "Stretch",
+     "text": "Make buyWithVersion retry up to 3 times with fresh numbers when its UPDATE changes 0 rows, like the course's reserve(). When does a retry help?"
+    }
+   ],
+   "interviewQuestion": "Your code runs inside a transaction. Why can it still sell the last item twice, and how do you fix it?",
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F13-last-bat-race%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/13-last-bat-race"
+  },
+  {
+   "n": 15,
+   "slug": "15-transactional-proxy",
+   "title": "The @Transactional is there. The rollback isn't",
+   "category": "Spring",
+   "live": true,
+   "pattern": "Every call through the proxy",
+   "type": "Java Interview",
+   "summary": "A price import changes prices, then saving its report fails. @Transactional only works when the call goes through a proxy that begins, commits or rolls back. Create the class with new, or call the method on this from inside the class, and there is no transaction at all. The proxy is written by hand with java.lang.reflect.Proxy so you can see it.",
+   "concepts": [
+    "@Transactional",
+    "Proxies (JDK dynamic proxy, Spring AOP)",
+    "TransactionInterceptor",
+    "Self-invocation",
+    "Unit of work"
+   ],
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Mark importAll() @Transactional as well and run case 3 again. Why is the price rolled back now?"
+    },
+    {
+     "level": "Core",
+     "text": "Add a second method, writeWithAudit(), that calls write() and then logs. Show which calls get a transaction through the proxy and which don't."
+    },
+    {
+     "level": "Stretch",
+     "text": "Teach the proxy a rollbackFor rule: roll back on IllegalStateException but commit on a custom WarningException. Add a check for both."
+    }
+   ],
+   "interviewQuestion": "Why does @Transactional do nothing when a method calls another method in the same class?",
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F15-transactional-proxy%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/15-transactional-proxy"
+  },
+  {
+   "n": 26,
+   "slug": "virtual-threads-race",
+   "title": "10,000 shoppers, 200 threads",
+   "category": "Concurrency",
+   "live": true,
+   "pattern": "Virtual threads for waiting work",
+   "type": "Java Interview",
+   "summary": "10,000 shoppers open a product page at once, and each page waits about 100 ms on the price and stock services. A pool of 200 platform threads serves them in batches; one virtual thread per request serves them together. Then the CPU-heavy version shows where virtual threads do not help. Needs Java 21.",
+   "concepts": [
+    "Platform threads",
+    "newFixedThreadPool",
+    "Virtual threads",
+    "newVirtualThreadPerTaskExecutor",
+    "Blocking I/O",
+    "CPU-bound vs waiting work"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2Fvirtual-threads-race%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/virtual-threads-race",
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Change the pool from 200 to 2,000 platform threads and run it again. How close does it get to the virtual threads, and what does each extra platform thread cost?"
+    },
+    {
+     "level": "Core",
+     "text": "Split each page's 100 ms wait into two calls, price then stock, of 50 ms each. Then run the two calls at the same time inside each request and measure the difference."
+    },
+    {
+     "level": "Stretch",
+     "text": "Limit the virtual-thread version to 500 calls in flight to the stock service with a Semaphore, as a real downstream would require, and compare the timings."
+    }
+   ],
+   "interviewQuestion": "When do virtual threads make a Java service faster, and when do they not?"
+  },
+  {
+   "n": 60,
+   "slug": "60-sku-value-object",
+   "title": "40 bags in the warehouse. \"Out of stock\" on the site",
+   "category": "Value objects",
+   "live": false,
+   "pattern": "Value object with a static factory",
+   "type": "Java Interview",
+   "summary": "A warehouse stock file writes \" rice-basmati-5kg \" and the site asks for \"RICE-BASMATI-5KG\". As plain String keys they never meet, so 40 bags show as out of stock. A Sku value object normalises and validates once in Sku.of, with equals/hashCode on the value, so both spellings are one key and bad input is refused at the door.",
+   "concepts": [
+    "Value object",
+    "Static factory",
+    "Private constructor",
+    "Invariants",
+    "Primitive obsession",
+    "equals and hashCode"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F60-sku-value-object%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/60-sku-value-object",
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Add a test for \"TSHIRT--BLK\" and read the message it gets."
+    },
+    {
+     "level": "Core",
+     "text": "Make Sku a record with a compact constructor instead of a class. What changes for callers, and what can no longer be hidden?"
+    },
+    {
+     "level": "Stretch",
+     "text": "Add a Quantity value object (1 to 10) and use Map<Sku, Quantity> for the stock."
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "slug": "61-tax-strategy",
+   "title": "Tomorrow we sell in the UK. Who touches the checkout?",
+   "category": "Design patterns",
+   "live": false,
+   "pattern": "Strategy pattern",
+   "type": "Java Interview",
+   "summary": "ShopCentral prices include tax and each country taxes each category at its own rate. One TaxStrategy interface with a default taxIncludedIn, one class per country, and TaxStrategies picking the class at run time: £120.00 in the UK includes £20.00 VAT, and a country with no rules is refused. Rates are the course's seed data for the exercise.",
+   "concepts": [
+    "Strategy pattern",
+    "Interfaces",
+    "Default methods",
+    "Polymorphism",
+    "Open for extension",
+    "BigDecimal"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F61-tax-strategy%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/61-tax-strategy",
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Add a strategy for a new country of your choice and register it; change nothing else."
+    },
+    {
+     "level": "Core",
+     "text": "Rewrite the strategies as an enum that implements TaxStrategy. When would you pick the enum, and when the classes?"
+    },
+    {
+     "level": "Stretch",
+     "text": "Add a reduced rate valid only between two dates, without touching the checkout code."
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "slug": "62-cart-validator-chain",
+   "title": "A new cart rule by tonight. How many classes change?",
+   "category": "Spring",
+   "live": false,
+   "pattern": "Chain of rules with List injection",
+   "type": "Java Interview",
+   "summary": "Every cart change passes three rules: at most 10 of one item, the SKU must exist, white glove for expensive items. Each rule is a CartValidator; the chain runs every rule in order on one result and collects every violation. In Spring each rule is an @Bean with @Order, injected as a List into the @Primary chain. A fourth rule is added without touching the caller.",
+   "concepts": [
+    "Functional interfaces",
+    "Chain of rules",
+    "List injection",
+    "@Order",
+    "@Primary",
+    "Open for extension"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F62-cart-validator-chain%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/62-cart-validator-chain",
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Add a rule that refuses more than 3 different SKUs in a sale cart."
+    },
+    {
+     "level": "Core",
+     "text": "Make the chain stop at the first violation, then argue which behaviour a shopper prefers."
+    },
+    {
+     "level": "Stretch",
+     "text": "In Spring: why is the @Primary chain not injected into its own List<CartValidator>? Prove it with a test."
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "slug": "71-report-said-two",
+   "title": "The report said 2. The warehouse shipped 6",
+   "category": "Collections & streams",
+   "live": false,
+   "pattern": "Sum the quantity, not the lines",
+   "type": "Java Interview",
+   "keyword": "SUM",
+   "summary": "Assam tea sold in two orders, 2 packs and 4 packs. groupingBy with counting() counts the order lines in each group and reports 2; summingInt(SaleLine::quantity) adds the units and reports 6. The report works in one currency, so the UK order's GBP line is left out, never converted.",
+   "concepts": [
+    "Collectors.groupingBy",
+    "counting vs summingInt",
+    "Downstream collectors",
+    "Records",
+    "One currency per report"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F71-report-said-two%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/71-report-said-two",
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Add a fifth INR line of 3 packs of TEA-ASM-250G. Which of the two numbers changes, and by how much?"
+    },
+    {
+     "level": "Core",
+     "text": "Add revenueBySku() that sums each line's total as BigDecimal per SKU, in the report's currency only."
+    },
+    {
+     "level": "Stretch",
+     "text": "Return the top two SKUs by units, ties broken by SKU, in one stream over unitsBySku()."
+    }
+   ]
+  },
+  {
+   "n": 72,
+   "slug": "72-forty-two-queries",
+   "title": "One product list, 42 queries",
+   "category": "Data & transactions",
+   "live": false,
+   "pattern": "Fetch the association on purpose",
+   "type": "Java Interview",
+   "keyword": "GRAPH",
+   "summary": "The catalogue lists 41 products and their variants. variants is a lazy @OneToMany, so the loop costs one SELECT for the products and one per product for its variants: 1 + 41 statements. A JOIN FETCH query loads the products and all 90 variants in one statement, and an @EntityGraph does the same for one product. Hibernate's statistics count it, and the test asserts it.",
+   "concepts": [
+    "Lazy @OneToMany",
+    "The N+1",
+    "JOIN FETCH",
+    "@EntityGraph",
+    "Hibernate statistics",
+    "Spring Data JPA"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F72-forty-two-queries%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/72-forty-two-queries",
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Run the test with -Dlogging.level.org.hibernate.SQL=DEBUG and count the SELECTs yourself."
+    },
+    {
+     "level": "Core",
+     "text": "Add @BatchSize(size = 64) to variants and keep the naive loop. How many statements now?"
+    },
+    {
+     "level": "Stretch",
+     "text": "Add a second collection (category keys) and fetch both with JOIN FETCH. What happens to the rows, and why?"
+    }
+   ]
+  },
+  {
+   "n": 73,
+   "slug": "73-ask-both-at-once",
+   "title": "Price, then stock, five times over. Ask both at once",
+   "category": "Concurrency",
+   "live": false,
+   "pattern": "Fan out, combine, and degrade",
+   "type": "Java Interview",
+   "keyword": "ASYNC",
+   "summary": "The product page needs a price and a stock badge for each of the kurta's five variants. One after the other that is ten waits; supplyAsync starts them all at once, thenCombine pairs each price with its stock, and allOf with orTimeout waits within one deadline. A late price fails the request with ProviderUnavailableException; a late or failing stock answer becomes unknown and the page is still served.",
+   "concepts": [
+    "CompletableFuture.supplyAsync",
+    "thenCombine",
+    "allOf",
+    "orTimeout",
+    "completeOnTimeout",
+    "exceptionally"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F73-ask-both-at-once%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/73-ask-both-at-once",
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Make one variant's stock lookup throw an exception. What does that variant's badge say?"
+    },
+    {
+     "level": "Core",
+     "text": "Give the lookups the common ForkJoinPool instead of their own pool. What could go wrong under load?"
+    },
+    {
+     "level": "Stretch",
+     "text": "Add a third, optional lookup (delivery estimate) with its own fallback, without slowing the page."
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "slug": "74-config-that-refuses",
+   "title": "The config that refuses to start",
+   "category": "Spring",
+   "live": false,
+   "pattern": "Validated configuration properties",
+   "type": "Java Interview",
+   "keyword": "CONFIG",
+   "summary": "Someone switches e-mail to the real Resend API and forgets the sandbox redirect. The mail settings are a @ConfigurationProperties record with @Validated: @Pattern for the adapter, @NotBlank for the sender, @Min(100) for the timeout, and @AssertTrue methods for rules across fields. A broken setting stops the start-up with a message that names the property.",
+   "concepts": [
+    "@ConfigurationProperties records",
+    "@Validated",
+    "@AssertTrue cross-field rules",
+    "ApplicationContextRunner",
+    "Fail fast at start-up"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F74-config-that-refuses%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/74-config-that-refuses",
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Start it with --shopcentral.mail.timeout-ms=50 and read the failure message."
+    },
+    {
+     "level": "Core",
+     "text": "Add a rule: retry-base-ms must be smaller than timeout-ms. Write the ApplicationContextRunner case first."
+    },
+    {
+     "level": "Stretch",
+     "text": "Why does the Resend record override toString()? Show what would be logged without it."
+    }
+   ]
+  },
+  {
+   "n": 75,
+   "slug": "75-token-bucket",
+   "title": "45 requests at once. The gateway lets 40 through",
+   "category": "Spring",
+   "live": false,
+   "pattern": "Token bucket in Redis, one Lua script",
+   "type": "Java Interview",
+   "keyword": "BUCKET",
+   "summary": "The gateway gives each client a token bucket: 40 at most, refilled at 20 a second. A request takes a token; an empty bucket is 429 with Retry-After. The bucket lives in Redis so every gateway instance shares it, and one Lua script reads, refills, takes and writes it as a single command, so two requests can never take the last token twice.",
+   "concepts": [
+    "Token bucket",
+    "Redis",
+    "Lua scripts",
+    "EVALSHA",
+    "Rate limiting",
+    "Retry-After"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F75-token-bucket%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/75-token-bucket",
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Change the burst to 10 and the rate to 2. Predict the output before you run it."
+    },
+    {
+     "level": "Core",
+     "text": "Let a request take 5 tokens (an expensive search). Which argument changes, and what does the script answer?"
+    },
+    {
+     "level": "Stretch",
+     "text": "Port the script to Java with a synchronized method. What breaks when two gateway instances run?"
+    }
+   ]
+  },
+  {
+   "n": 76,
+   "slug": "76-change-a-rule-live",
+   "title": "Change a rule in the middle of a sale. No restart",
+   "category": "Spring",
+   "live": false,
+   "pattern": "Refreshable configuration from Git",
+   "type": "Java Interview",
+   "keyword": "RULE",
+   "summary": "The business wants at most 7 units per cart line instead of 10, now. The order service reads the limit from a Spring Cloud Config server backed by Git. Commit 7, and the service still says 10; POST /actuator/refresh lists the changed key; the @RefreshScope bean is rebuilt, the service says 7, and 8 units are refused with 422 quantity-limit.",
+   "concepts": [
+    "Spring Cloud Config",
+    "Git backend",
+    "@RefreshScope",
+    "/actuator/refresh",
+    "Records and rebinding",
+    "Problem details"
+   ],
+   "codespaces": "https://codespaces.new/deesha-tech/java-concepts-playground?quickstart=1&devcontainer_path=.devcontainer%2F76-change-a-rule-live%2Fdevcontainer.json",
+   "github": "https://github.com/deesha-tech/java-concepts-playground/tree/main/examples/76-change-a-rule-live",
+   "challenges": [
+    {
+     "level": "Warm-up",
+     "text": "Commit max-quantity-per-line=0 and refresh. What does the service keep, and what does the log say?"
+    },
+    {
+     "level": "Core",
+     "text": "Make subscriptions-enabled refreshable too and show it in the feature-flags document."
+    },
+    {
+     "level": "Stretch",
+     "text": "Protect /actuator/refresh so only an operator can call it, as ShopCentral does."
+    }
+   ]
+  }
+ ]
 }

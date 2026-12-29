@@ -1,0 +1,19 @@
+{
+  "name": "Ep 71 · The report said 2. The warehouse shipped 6",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "examples/71-report-said-two/README.md",
+        "examples/71-report-said-two/src/main/java/com/shopcentral/report/SalesReport.java"
+      ]
+    }
+  },
+  "postCreateCommand": "cd examples/71-report-said-two && ./mvnw -q -B test-compile",
+  "postAttachCommand": "cd examples/71-report-said-two && ./mvnw -q test"
+}

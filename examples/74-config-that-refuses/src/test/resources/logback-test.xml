@@ -1,0 +1,12 @@
+<configuration>
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%-5level %logger{30} - %msg%n</pattern>
+    </encoder>
+  </appender>
+  <!-- The context runner logs every refused start-up as a warning; the test prints its own summary. -->
+  <logger name="org.springframework.context" level="ERROR"/>
+  <root level="WARN">
+    <appender-ref ref="CONSOLE"/>
+  </root>
+</configuration>

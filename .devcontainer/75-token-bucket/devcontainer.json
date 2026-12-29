@@ -1,0 +1,22 @@
+{
+  "name": "Ep 75 · 45 requests at once. The gateway lets 40 through",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "runServices": ["app", "redis"],
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "examples/75-token-bucket/README.md",
+        "examples/75-token-bucket/src/main/resources/ratelimit/token-bucket.lua"
+      ]
+    }
+  },
+  "postCreateCommand": "cd examples/75-token-bucket && ./mvnw -q -B compile",
+  "postAttachCommand": "cd examples/75-token-bucket && ./mvnw -q compile exec:java"
+}

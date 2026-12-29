@@ -1,0 +1,17 @@
+{
+  "name": "Ep 13 · Your database has transactions. It still sold the last bat twice",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "examples/13-last-bat-race/Main.java"
+      ]
+    }
+  },
+  "postAttachCommand": "cd examples/13-last-bat-race && java Main.java"
+}

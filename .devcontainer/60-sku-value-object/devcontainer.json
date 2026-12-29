@@ -1,0 +1,17 @@
+{
+  "name": "Ep 60 · 40 bags in the warehouse. \"Out of stock\" on the site",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "examples/60-sku-value-object/Main.java"
+      ]
+    }
+  },
+  "postAttachCommand": "cd examples/60-sku-value-object && java Main.java"
+}

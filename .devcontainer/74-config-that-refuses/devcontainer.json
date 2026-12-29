@@ -1,0 +1,19 @@
+{
+  "name": "Ep 74 · The config that refuses to start",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "examples/74-config-that-refuses/README.md",
+        "examples/74-config-that-refuses/src/main/java/com/shopcentral/notification/MailProperties.java"
+      ]
+    }
+  },
+  "postCreateCommand": "cd examples/74-config-that-refuses && ./mvnw -q -B test-compile",
+  "postAttachCommand": "cd examples/74-config-that-refuses && ./demo.sh"
+}

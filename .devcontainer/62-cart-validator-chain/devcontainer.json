@@ -1,0 +1,17 @@
+{
+  "name": "Ep 62 · A new cart rule by tonight. How many classes change?",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "examples/62-cart-validator-chain/Main.java"
+      ]
+    }
+  },
+  "postAttachCommand": "cd examples/62-cart-validator-chain && java Main.java"
+}

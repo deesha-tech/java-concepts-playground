@@ -1,0 +1,16 @@
+# Ep 75 · the Java container you work in, and the Redis the token bucket lives in.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/java:17
+    volumes:
+      # The repository's parent folder, so the repository is at /workspaces/<name> as in every codespace.
+      - ../../..:/workspaces:cached
+    command: sleep infinity
+    environment:
+      REDIS_HOST: localhost
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    # Shares the app container's network: Redis answers on localhost:6379 inside the codespace.
+    network_mode: service:app

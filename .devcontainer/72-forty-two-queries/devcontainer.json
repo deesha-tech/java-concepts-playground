@@ -1,0 +1,19 @@
+{
+  "name": "Ep 72 · One product list, 42 queries",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "examples/72-forty-two-queries/README.md",
+        "examples/72-forty-two-queries/src/main/java/com/shopcentral/catalog/ProductEntityRepository.java"
+      ]
+    }
+  },
+  "postCreateCommand": "cd examples/72-forty-two-queries && ./mvnw -q -B test-compile",
+  "postAttachCommand": "cd examples/72-forty-two-queries && ./mvnw -q test"
+}
